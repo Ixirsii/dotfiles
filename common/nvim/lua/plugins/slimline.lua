@@ -56,7 +56,7 @@ local function setup_highlights()
     -- pink, mauve, red, peach, yellow, green, teal, sky, sapphire, blue, lavender
     local palette = require("catppuccin.palettes").get_palette()
     colors = {
-        base = palette.mantle,
+        base = palette.crust,
 
         command = palette.peach,
         insert = palette.green,
@@ -206,6 +206,10 @@ return {
             right = { right },
         },
         configs = { mode = { verbose = true } },
+        hl = {
+            base = "StatuslineMantle",
+            base_inactive = "StatuslineMantle",
+        },
     },
 
     config = function(_, opts)

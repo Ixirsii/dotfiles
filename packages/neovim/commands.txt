@@ -16,7 +16,7 @@ shfmt
 sqls
 stylua
 tailwindcss-language-server
-taplo
+tombi
 typescript-language-server
 vscode-css-language-server
 vscode-eslint-language-server

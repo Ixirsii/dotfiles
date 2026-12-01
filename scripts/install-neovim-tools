@@ -9,8 +9,10 @@ Usage: scripts/install-neovim-tools [--dry-run] [--skip-system-packages]
 Install the system-level language servers and formatters configured for
 Neovim. JavaScript project libraries such as ESLint, Prettier, and TypeScript
 remain project-local and are not installed by this command.
+On Debian, APT installs shfmt. Install lua-language-server, ols, odinfmt,
+and the .NET 10+ SDK separately for Lua, Odin, and C# support.
 Use --skip-system-packages after manually installing native dependencies
-on Linux distributions other than Arch.
+on Linux distributions other than Debian or Arch.
 EOF
 }
 
@@ -82,9 +84,29 @@ install_arch_package() {
     run_as_root pacman --sync --needed --noconfirm "$1"
 }
 
+is_debian() (
+    ID=
+    # shellcheck disable=SC1091
+    if [ -r /etc/os-release ]; then
+        . /etc/os-release
+    elif [ -r /usr/lib/os-release ]; then
+        . /usr/lib/os-release
+    fi
+    [ "$ID" = debian ]
+)
+
+install_debian_package() {
+    run_as_root apt-get install -y "$1"
+}
+
 install_npm_package() {
-    case "$(uname -s)" in
-    FreeBSD) run_as_root npm install --global "$1" ;;
+    case "$(uname -s):$1" in
+    FreeBSD:tombi@*)
+        # The npm package does not ship a FreeBSD binary.
+        run cargo install --locked --git https://github.com/tombi-toml/tombi \
+            --tag "v${1#tombi@}" tombi-cli
+        ;;
+    FreeBSD:*) run_as_root npm install --global "$1" ;;
     *) run npm install --global "$1" ;;
     esac
 }
@@ -143,11 +165,14 @@ FreeBSD)
     for_each_manifest_line "$manifest_dir/freebsd.txt" install_freebsd_package
     ;;
 Linux)
-    if command -v pacman >/dev/null 2>&1; then
+    if is_debian; then
+        run_as_root apt-get update
+        for_each_manifest_line "$manifest_dir/debian.txt" install_debian_package
+    elif command -v pacman >/dev/null 2>&1; then
         for_each_manifest_line "$manifest_dir/linux.txt" install_arch_package
     else
         printf '%s\n' \
-            'Only Arch Linux OS packages are currently declared.' \
+            'Native Linux packages are declared for Debian and Arch Linux.' \
             'Install the equivalents from packages/linux.txt, then rerun with --skip-system-packages.' >&2
         exit 1
     fi

@@ -31,15 +31,15 @@ yabai -m config \
 
 # Disable automatic Space reordering in System Settings so these indexes remain stable.
 yabai -m rule --add label=system-settings-float app='^System Settings$' manage=off
-yabai -m rule --add label=terminal-space app='^(Ghostty|WezTerm)$' space=1
-yabai -m rule --add label=browser-space app='^(Zen|Firefox|Google Chrome|Safari|Safari Technology Preview)$' space=2
-yabai -m rule --add label=development-space app='^(IntelliJ IDEA|OrbStack|Postman)$' space=3
-yabai -m rule --add label=project-space app='^(Sublime Text|Obsidian|Linear|ChatGPT)$' space=4
-yabai -m rule --add label=creative-space app='^(GIMP|Inkscape|SvgConverter)$' space=5
-yabai -m rule --add label=media-space app='^(NetNewsWire|Plex|Spotify)$' space=6
-yabai -m rule --add label=communication-space app='^(Signal|Legcord|Discord|zoom\.us)$' space=7
-yabai -m rule --add label=email-space app='^Fastmail$' space=8
-yabai -m rule --add label=security-space app='^(1Password|Proton Pass|Ente Auth|Yubico Authenticator|Tailscale)$' space=9
+yabai -m rule --add label=terminal-space app='^(1Password|Ghostty|Tailscale|Yubico Authenticator)$' space=1
+yabai -m rule --add label=browser-space app='^(Firefox|Google Chrome|Safari|Safari Technology Preview|Zen)$' space=2
+yabai -m rule --add label=development-space app='^(IntelliJ IDEA|Sublime Text)$' space=3
+yabai -m rule --add label=development-tool-space app='^(Linear|OrbStack|Postman)$' space=4
+yabai -m rule --add label=virtual-machine-space app='^(UTM)$' space=5
+yabai -m rule --add label=creative-space app='^(ChatGPT|GIMP|Inkscape|Obsidian|SvgConverter)$' space=6
+yabai -m rule --add label=media-space app='^(NetNewsWire|Plex|Spotify)$' space=7
+yabai -m rule --add label=communication-space app='^(Signal|Legcord|Discord|zoom\.us)$' space=8
+yabai -m rule --add label=email-space app='^Fastmail$' space=9
 
 # macOS exposes native Ghostty tabs as windows, so rebuild the tree after tab changes.
 yabai -m signal --add app='^Ghostty$' event=window_created action='yabai -m space --layout bsp'

@@ -11,7 +11,7 @@ local servers = {
     "ols",
     "sqls",
     "tailwindcss",
-    "taplo",
+    "tombi",
     "ts_ls",
     "yamlls",
 }

@@ -21,6 +21,11 @@ keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "Clear search highlights" })
 -- Don't ever press 'Q'
 keymap.set("n", "Q", "<nop>", { desc = "Unbind Q" })
 
+-- Return to previous window from terminal
+vim.keymap.set("t", "<C-k>", [[<C-\><C-n><C-w>p]], {
+    desc = "Return to previous window from terminal",
+})
+
 -- Window management
 keymap.set("n", "<leader>sv", "<C-w>v", { desc = "Split window vertically" })
 keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" })

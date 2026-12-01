@@ -1,4 +1,8 @@
 local function lsp_format(bufnr)
+    if vim.bo[bufnr].filetype == "sql" then
+        return "never"
+    end
+
     for _, formatter in ipairs(require("conform").list_formatters(bufnr)) do
         if formatter.available and formatter.name ~= "trim_newlines" then
             return "fallback"
@@ -46,7 +50,7 @@ return {
                 rust = { "rustfmt" },
                 scss = { "prettier" },
                 sh = { "shfmt" },
-                toml = { "taplo" },
+                toml = { "tombi" },
                 typescript = { "prettier" },
                 typescriptreact = { "prettier" },
                 yaml = { "prettier" },
