@@ -121,11 +121,11 @@ opt.relativenumber = true
 --opt.guicursor = ""
 
 -- Tabs
-opt.tabstop = 4
-opt.softtabstop = -1
-opt.shiftwidth = 4
 opt.expandtab = true
+opt.shiftwidth = 0
+opt.softtabstop = -1
 opt.smartindent = true
+opt.tabstop = 2
 
 -- Don't make backups, but keep undo history
 opt.swapfile = false
