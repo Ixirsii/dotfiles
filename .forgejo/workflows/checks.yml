@@ -9,7 +9,7 @@ on:
 jobs:
   secrets:
     name: Secrets
-    runs-on: ci-security
+    runs-on: "security/freebsd/amd64"
     timeout-minutes: 10
     steps:
       - name: Check out repository
@@ -24,7 +24,7 @@ jobs:
 
   quality:
     name: Quality
-    runs-on: ci-node-24
+    runs-on: "node-24/freebsd/amd64"
     timeout-minutes: 15
     steps:
       - name: Check out repository
