@@ -62,30 +62,26 @@ decisions, coordination, and final verification.
 - Respect existing project instructions and permissions.
 `;
 
+// These models are resold through several providers (anthropic, openai,
+// opencode, openrouter), so match the model family and ignore the provider.
+const delegateModelMarkers = ["astra", "fable", "opus"];
+
 export default Plugin.define({
   id: "delegation",
 
   async setup(ctx) {
-    await ctx.session.hook(
-      "context",
-      (event) => {
-        if (
-          event.agent !== "build" ||
-          !(
-            event.model.id.includes("astra") ||
-            event.model.id.includes("fable") ||
-            event.model.id.includes("opus")
-          )
-        ) {
-          return;
-        }
+    await ctx.session.hook("context", (event) => {
+      if (
+        event.agent !== "build" ||
+        !delegateModelMarkers.some((marker) => event.model.id.includes(marker))
+      ) {
+        return;
+      }
 
-        event.system.push({
-          type: "text",
-          text: instructions,
-        });
-      },
-      { providerID: "anthropic" },
-    );
+      event.system.push({
+        type: "text",
+        text: instructions,
+      });
+    });
   },
 });
