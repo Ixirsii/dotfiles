@@ -58,6 +58,10 @@ when those tools are used.
 - [Node.js][nodejs]
 - [Odin][odin]
 - [OpenCode][opencode]
+  - Install [git-cow](https://github.com/gabrielkoerich/git-cow) on `PATH` to
+    use copy-on-write checkouts when creating local Git worktrees in OpenCode.
+    OpenCode chooses the destination; `git cow remove` also deletes the branch
+    if it has been merged. Without git-cow, OpenCode uses its built-in strategy.
 - [pnpm][pnpm]
 - [ripgrep][ripgrep]
 - [rustup (and cargo)][rustup]
