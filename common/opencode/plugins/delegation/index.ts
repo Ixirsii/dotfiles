@@ -69,10 +69,13 @@ export default Plugin.define({
     await ctx.session.hook(
       "context",
       (event) => {
-        if (event.agent !== "build") return;
         if (
-          !event.model.id.includes("fable") &&
-          !event.model.id.includes("astra")
+          event.agent !== "build" ||
+          !(
+            event.model.id.includes("astra") ||
+            event.model.id.includes("fable") ||
+            event.model.id.includes("opus")
+          )
         ) {
           return;
         }
