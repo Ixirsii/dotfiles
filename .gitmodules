@@ -1,0 +1,30 @@
+[submodule "common/tmux/plugins/tpm"]
+	path = common/tmux/plugins/tpm
+	url = https://github.com/tmux-plugins/tpm.git
+[submodule "common/zsh/fzf-git.sh"]
+	path = common/zsh/fzf-git.sh
+	url = https://github.com/junegunn/fzf-git.sh
+[submodule "common/zsh/zsh-autosuggestions"]
+	path = common/zsh/zsh-autosuggestions
+	url = https://github.com/zsh-users/zsh-autosuggestions
+[submodule "common/zsh/catppuccin"]
+	path = common/zsh/catppuccin
+	url = https://github.com/catppuccin/zsh-syntax-highlighting.git
+[submodule "common/zsh/zsh-syntax-highlighting"]
+	path = common/zsh/zsh-syntax-highlighting
+	url = https://github.com/zsh-users/zsh-syntax-highlighting
+[submodule "common/zsh/zsh-you-should-use"]
+	path = common/zsh/zsh-you-should-use
+	url = https://github.com/MichaelAquilina/zsh-you-should-use
+[submodule "common/tmux/plugins/tmux-sensible"]
+	path = common/tmux/plugins/tmux-sensible
+	url = https://github.com/tmux-plugins/tmux-sensible.git
+[submodule "common/tmux/plugins/catppuccin"]
+	path = common/tmux/plugins/catppuccin
+	url = https://github.com/catppuccin/tmux.git
+[submodule "common/tmux/plugins/tmux-yank"]
+	path = common/tmux/plugins/tmux-yank
+	url = https://github.com/tmux-plugins/tmux-yank.git
+[submodule "common/tmux/plugins/vim-tmux-navigator"]
+	path = common/tmux/plugins/vim-tmux-navigator
+	url = https://github.com/christoomey/vim-tmux-navigator.git

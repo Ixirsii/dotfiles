@@ -32,7 +32,7 @@ SAVEHIST=$HISTSIZE
 # https://github.com/zsh-users/zsh-autosuggestions
 . ~/.config/zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 # https://github.com/catppuccin/zsh-syntax-highlighting.git
-. ~/.config/zsh/catppuccin/zsh-syntax-highlighting/themes/catppuccin_mocha-zsh-syntax-highlighting.zsh
+. ~/.config/zsh/catppuccin/themes/catppuccin_mocha-zsh-syntax-highlighting.zsh
 # https://github.com/zsh-users/zsh-syntax-highlighting
 . ~/.config/zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # https://github.com/MichaelAquilina/zsh-you-should-use
@@ -54,10 +54,10 @@ alias vimdiff="nvim -d"
 
 # Go-installed commands
 if (($+commands[go])); then
-    go_bin="$(go env GOBIN)"
-    [[ -n "$go_bin" ]] || go_bin="$(go env GOPATH)/bin"
-    export PATH="$go_bin:$PATH"
-    unset go_bin
+  go_bin="$(go env GOBIN)"
+  [[ -n "$go_bin" ]] || go_bin="$(go env GOPATH)/bin"
+  export PATH="$go_bin:$PATH"
+  unset go_bin
 fi
 
 # Atuin
@@ -93,11 +93,11 @@ eval "$(zoxide init zsh)"
 autoload -Uz add-zsh-hook
 
 function _set_idle_title() {
-    print -Pn '\e]2;%1~\a'
+  print -Pn '\e]2;%1~\a'
 }
 
 function _set_command_title() {
-    print -n -- $'\e]2;'"${(q)1}"$'\a'
+  print -n -- $'\e]2;'"${(q)1}"$'\a'
 }
 
 add-zsh-hook precmd _set_idle_title
