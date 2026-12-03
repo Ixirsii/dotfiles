@@ -70,7 +70,12 @@ export default Plugin.define({
       "context",
       (event) => {
         if (event.agent !== "build") return;
-        if (!event.model.id.includes("fable")) return;
+        if (
+          !event.model.id.includes("fable") &&
+          !event.model.id.includes("astra")
+        ) {
+          return;
+        }
 
         event.system.push({
           type: "text",
