@@ -3,14 +3,7 @@
   "model": "openai/gpt-6.2-astra",
   "agents": {
     "build": {
-      "model": "anthropic/claude-fable-5.2",
-      "permissions": [
-        {
-          "action": "subagent",
-          "resource": "*",
-          "effect": "allow",
-        },
-      ],
+      "model": "openai/gpt-6.2-astra#max",
     },
     "explore": {
       "model": "openai/gpt-6-luna#low",
@@ -19,7 +12,7 @@
       "model": "openai/gpt-6.2-sol#medium",
     },
     "plan": {
-      "model": "anthropic/claude-fable-5.2",
+      "model": "openai/gpt-6.2-astra#max",
     },
     "review": {
       "mode": "subagent",
