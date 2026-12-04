@@ -20,6 +20,12 @@
 - Neovim configuration is shared. Prefer one shared Neovim screenshot instead
   of duplicating the same workflow in every platform gallery.
 
+## README scope
+
+- Follow the README rules in `common/opencode/AGENTS.md`, which is stowed as
+  the global OpenCode instructions. Update the rules there so every harness
+  reading this file works from one copy.
+
 ## Documentation
 
 - Keep `README.md` user-facing: installation, dependencies, usage, and visual
