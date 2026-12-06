@@ -39,7 +39,11 @@ SAVEHIST=$HISTSIZE
 . ~/.config/zsh/zsh-you-should-use/zsh-you-should-use.plugin.zsh
 
 # Aliases
-alias cat="bat"
+if (( $+commands[batcat] )); then
+  alias cat="batcat"
+elif (( $+commands[bat] )); then
+  alias cat="bat"
+fi
 alias cd="z"
 alias ls="eza -A --color=always --group --header --long --git --group-directories-first --icons=always"
 alias vim="nvim"
