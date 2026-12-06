@@ -62,9 +62,10 @@ decisions, coordination, and final verification.
 - Respect existing project instructions and permissions.
 `;
 
-// These models are resold through several providers (anthropic, openai,
-// opencode, openrouter), so match the model family and ignore the provider.
-const delegateModelMarkers = ["astra", "fable", "opus"];
+// These models are resold through several providers (anthropic,
+// claude-agent, opencode, openrouter), so match the model family and ignore
+// the provider.
+const delegateModelMarkers = ["fable", "opus"];
 
 export default Plugin.define({
   id: "delegation",
