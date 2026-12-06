@@ -41,14 +41,14 @@ truncation_symbol = "…/"
 use_os_path_sep = true
 
 [directory.substitutions]
-"Documents" = "󱧶"
-"dotfiles" = ""
-"Downloads" = "󰉍"
-"git" = ""
-"Music" = "󱍙"
-"Pictures" = "󰉏"
-"ryan" = "󰉌"
-"Videos" = "󱧺"
+"Documents" = "󰈙"
+"dotfiles" = "󰒓"
+"Downloads" = "󰇚"
+"git" = "󰊢"
+"Music" = "󰝚"
+"Pictures" = "󰋩"
+"ryan" = "󰋜"
+"Videos" = "󰕧"
 
 [git_branch]
 format = "$symbol $branch"
