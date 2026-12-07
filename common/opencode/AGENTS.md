@@ -82,17 +82,18 @@ A repository's own AGENTS.md overrides these defaults.
   macOS or Windows runners exist yet. Never use GitHub-hosted labels such as
   `ubuntu-latest`.
 - Runner labels use `<toolchain>/<os>/<arch>`, for example
-  `node-24/freebsd/amd64` or `security/freebsd/amd64`. When editing a
+  `node-24/freebsd/amd64` or `rust/trixie/arm64`. Linux labels name the
+  distribution (`trixie`, `alpine`, `noble`) instead of `linux`. The
+  ci-images README lists every label and its image. When editing a
   workflow that still uses an older label (`ci-rust`, `node-24`,
   `freebsd-15.1`), migrate it to this scheme.
 - Socket runs on GitHub pull requests only. Do not add Socket steps or
   `SOCKET_SECURITY_API_KEY` to Forgejo workflows; remove them when found.
 - Pull Forgejo actions from `data.forgejo.org` or `code.forgejo.org`, pinned
   by commit SHA.
-- CI images are built in the `ci-images` repository (formerly
-  `Docker-Images`) and published under `git.9dev.tech/9-developers/`. Add
-  missing tooling to an image there instead of installing it in a workflow.
-  Pin images by `-rN` tag or digest.
+- CI images are built in the `ci-images` repository and published under
+  `git.9dev.tech/9-developers/`. Add missing tooling to an image there
+  instead of installing it in a workflow. Pin images by `-rN` tag or digest.
 
 ### New-project defaults
 
@@ -110,5 +111,4 @@ A repository's own AGENTS.md overrides these defaults.
 - Ptah: color scheme creator and compiler.
 - Yggdrasil: suite of PaperMC server plugins.
 - `9dev-site-lib`: shared Rust crates for the 9 Developers websites.
-- `ci-images` (formerly `Docker-Images`): CI runner and service images for
-  FreeBSD and Linux.
+- `ci-images`: CI runner and service images for FreeBSD and Linux.
