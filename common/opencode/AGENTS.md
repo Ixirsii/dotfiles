@@ -21,3 +21,91 @@
 - Keep implementation details, design rationale, and agent workflows out
   of the README. Document those in the project's contributor docs or
   AGENTS.md instead.
+
+## 9 Developers projects
+
+These rules apply to repositories whose `origin` is on the 9 Developers
+Forgejo instance, under either the `9-Developers` organization or the
+`Ixirsii` user. Third-party clones and forks follow their own conventions.
+A repository's own AGENTS.md overrides these defaults.
+
+### Hosting
+
+- Forgejo at `git.9dev.tech` is the source of truth. Use that host in docs,
+  badges, package metadata, and links. `git.legion.9dev.tech` is only an SSH
+  workaround for git remotes; do not write it anywhere else.
+- Public GitHub repositories are push mirrors of Forgejo. Never push to a
+  GitHub remote directly.
+- Forgejo issues and wikis are disabled. Do not create or link to them.
+- Remove or flag references to GitLab or Codeberg; those hosts are retired.
+
+### Branches, commits, and pull requests
+
+- Use Conventional Commits: `type(scope): Capitalized subject`.
+- Name branches `type/slug`, for example `feat/netty` or `fix/ci`.
+- Commits are signed. Never bypass signing or hooks (`--no-gpg-sign`,
+  `--no-verify`).
+- Push branches to `origin` on Forgejo, then open the pull request on the
+  GitHub mirror. GitHub pull requests run CodeRabbit review and Socket
+  dependency scanning. Do not open pull requests on Forgejo.
+- Push branches, open pull requests, or merge only with the user's
+  permission.
+- Address review feedback with new commits on the branch, pushed to
+  Forgejo. Never commit, merge, or apply review suggestions on GitHub; the
+  push mirror overwrites GitHub-side changes.
+- Merge locally and push `main` to Forgejo. Fast-forward when possible, and
+  use a merge commit when `main` has moved. Never squash: GitHub marks the
+  pull request merged only when its head commit reaches `main`.
+- GitHub pull requests are internal only; outside contributors cannot open
+  them. In user-facing docs, send people to GitHub issues or the Discord
+  server for bug reports, feature requests, and help. Never invite outside
+  pull requests.
+
+### Issue tracking
+
+- Linear is the internal tracker. Public GitHub issues and Discord reports
+  are triaged into Linear.
+- Use the `IXI` team for personal projects such as ixirsii.tech and
+  jrobporterfield.com, and `9DEV` for everything else unless the repository
+  says otherwise.
+- Agents may create, update, and resolve Linear issues without asking.
+  Track follow-up work there instead of in TODO files or READMEs.
+
+### CI
+
+- CI uses Forgejo Actions in `.forgejo/workflows/`. Do not add
+  `.github/workflows/`.
+- Runners are self-hosted VMs: Linux and FreeBSD on amd64 and arm64. No
+  macOS or Windows runners exist yet. Never use GitHub-hosted labels such as
+  `ubuntu-latest`.
+- Runner labels use `<toolchain>/<os>/<arch>`, for example
+  `node-24/freebsd/amd64` or `security/freebsd/amd64`. When editing a
+  workflow that still uses an older label (`ci-rust`, `node-24`,
+  `freebsd-15.1`), migrate it to this scheme.
+- Socket runs on GitHub pull requests only. Do not add Socket steps or
+  `SOCKET_SECURITY_API_KEY` to Forgejo workflows; remove them when found.
+- Pull Forgejo actions from `data.forgejo.org` or `code.forgejo.org`, pinned
+  by commit SHA.
+- CI images are built in the `ci-images` repository (formerly
+  `Docker-Images`) and published under `git.9dev.tech/9-developers/`. Add
+  missing tooling to an image there instead of installing it in a workflow.
+  Pin images by `-rN` tag or digest.
+
+### New-project defaults
+
+- BSD-3-Clause license, Keep a Changelog, and Semantic Versioning.
+- Start from the `Template` repository.
+- Project names follow Norse and other mythologies. Exceptions are
+  `9dev-site-lib`, `ci-images`, and `limpdick.io`. `media_sync` is a
+  placeholder name.
+
+### Project glossary
+
+- Fulla (`fulla.fyi`): wishlist organizer; first commercial product.
+- Hermod: Twitch and Discord chat bot.
+- Omoikane: CI bot that turns Forgejo Actions artifacts into PR comments.
+- Ptah: color scheme creator and compiler.
+- Yggdrasil: suite of PaperMC server plugins.
+- `9dev-site-lib`: shared Rust crates for the 9 Developers websites.
+- `ci-images` (formerly `Docker-Images`): CI runner and service images for
+  FreeBSD and Linux.
