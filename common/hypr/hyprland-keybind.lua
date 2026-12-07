@@ -29,7 +29,7 @@ hl.bind(main_mod .. " + Q", hl.dsp.window.close())
 hl.bind(
     main_mod .. " + SHIFT + Q",
     hl.dsp.exec_cmd(
-        "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"
+        "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
     )
 )
 hl.bind(main_mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
