@@ -70,6 +70,9 @@ A repository's own AGENTS.md overrides these defaults.
   says otherwise.
 - Agents may create, update, and resolve Linear issues without asking.
   Track follow-up work there instead of in TODO files or READMEs.
+- Capture new ideas and initiatives with the `intent` skill before design or
+  implementation. Public single-repository intents live in `intent/` in that
+  repository; cross-repository or private intents live in Linear.
 
 ### CI
 
