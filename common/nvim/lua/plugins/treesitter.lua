@@ -17,18 +17,24 @@ return {
             vim.api.nvim_create_autocmd("User", {
                 pattern = "TSUpdate",
                 callback = function()
+                    -- Local checkout of gmr/tree-sitter-postgres @ 83c0cc2f with the real
+                    -- Git LFS parser.c (97 MB, sha256 33238872...) in postgres/src. Never set
+                    -- `generate = true` here: `tree-sitter generate` on this grammar needs more
+                    -- than RAM + swap and gets OOM-killed, taking bhyve VMs down with it.
+                    -- To bump: check out the new revision and download postgres/src/parser.c from
+                    -- https://media.githubusercontent.com/media/gmr/tree-sitter-postgres/<rev>/postgres/src/parser.c
                     require("nvim-treesitter.parsers").postgres = {
                         install_info = {
-                            url = "https://github.com/gmr/tree-sitter-postgres",
-                            revision = "83c0cc2f4401d5e5944834a09d3f8c24184398fa",
+                            path = vim.fn.stdpath("data") .. "/tree-sitter-postgres",
                             location = "postgres",
-                            generate = true, -- The source archive contains only an LFS pointer for parser.c.
                             queries = "postgres/queries",
                         },
                     }
                 end,
             })
             treesitter.setup({})
+            -- Note: snacks.quickfile is disabled (plugins/snacks.lua) because it restarts
+            -- treesitter with the default lang after FileType, turning postgres back into sql.
             vim.api.nvim_create_autocmd("FileType", {
                 group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
                 callback = function(ev)

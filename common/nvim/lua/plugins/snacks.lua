@@ -115,7 +115,7 @@ return {
 
         notifier = {},
 
-        quickfile = {},
+        quickfile = { enabled = false }, -- restarts treesitter with the default lang; see treesitter.lua
 
         scope = {},
 
