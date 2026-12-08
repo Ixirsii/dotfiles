@@ -78,8 +78,9 @@ A repository's own AGENTS.md overrides these defaults.
 
 - CI uses Forgejo Actions in `.forgejo/workflows/`. Do not add
   `.github/workflows/`.
-- Runners are self-hosted VMs: Linux and FreeBSD on amd64 and arm64. No
-  macOS or Windows runners exist yet. Never use GitHub-hosted labels such as
+- Runners are self-hosted VMs: Linux and FreeBSD on amd64 and arm64. One
+  macOS/arm64 host runner exists but has no toolchains installed yet, and no
+  Windows runners exist. Never use GitHub-hosted labels such as
   `ubuntu-latest`.
 - Runner labels use `<toolchain>/<os>/<arch>`, for example
   `node-24/freebsd/amd64` or `rust/trixie/arm64`. Linux labels name the
