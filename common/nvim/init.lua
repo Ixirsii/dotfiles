@@ -109,6 +109,34 @@ opt.termguicolors = true
 -- Clipboard
 opt.clipboard = "unnamedplus"
 
+-- Over SSH, always use OSC 52 so yanks reach the local terminal, even when the
+-- remote host has wl-copy or xclip installed. Paste falls back to the unnamed
+-- register when the terminal or multiplexer returns an empty clipboard (tmux,
+-- Zellij without dangerously_enable_paste_buffer_read) or never replies.
+if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
+    local osc52 = require("vim.ui.clipboard.osc52")
+
+    local function paste(reg)
+        local read = osc52.paste(reg)
+        return function()
+            local lines = read()
+            if type(lines) ~= "table" or (#lines == 1 and lines[1] == "") then
+                return {
+                    vim.split(vim.fn.getreg('"'), "\n"),
+                    vim.fn.getregtype('"'),
+                }
+            end
+            return lines
+        end
+    end
+
+    vim.g.clipboard = {
+        name = "OSC 52",
+        copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+        paste = { ["+"] = paste("+"), ["*"] = paste("*") },
+    }
+end
+
 -- Editor width
 opt.colorcolumn = "+1"
 opt.textwidth = 80
