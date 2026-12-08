@@ -1,6 +1,3 @@
-[submodule "common/tmux/plugins/tpm"]
-	path = common/tmux/plugins/tpm
-	url = https://github.com/tmux-plugins/tpm.git
 [submodule "common/zsh/fzf-git.sh"]
 	path = common/zsh/fzf-git.sh
 	url = https://github.com/junegunn/fzf-git.sh
