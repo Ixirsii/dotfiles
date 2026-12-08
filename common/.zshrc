@@ -5,7 +5,6 @@
 export BAT_THEME="Catppuccin Mocha"
 export SDKMAN_DIR="$HOME/.sdkman"
 
-export BROWSER="zen"
 export EDITOR="nvim"
 export PATH="$HOME/.local/bin:$PATH"
 export TERMINAL="ghostty"

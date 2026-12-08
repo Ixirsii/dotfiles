@@ -1,3 +1,4 @@
+export BROWSER="open -a Zen"
 export PNPM_HOME="/Users/ryan/Library/pnpm"
 
 if [ -x /opt/homebrew/bin/brew ]; then
