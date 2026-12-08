@@ -22,6 +22,21 @@
   of the README. Document those in the project's contributor docs or
   AGENTS.md instead.
 
+## Commit signing
+
+- Commits are signed with a GPG key on a YubiKey, which needs a PIN or touch
+  that only the user can provide.
+- Immediately before every git command that creates a signature (`commit`,
+  a `merge` that creates a commit, `rebase`, `cherry-pick`, `revert`,
+  `tag -s`), send a macOS notification so the user sees the prompt:
+  `osascript -e 'display notification "Touch your YubiKey to sign" with title "OpenCode" sound name "Glass"'`
+- In the same turn, tell the user in chat that a signature is pending.
+- Run the signing command in the foreground with a timeout of at least
+  120000 ms and wait for it. Do not background it or retry while it is
+  still waiting.
+- If signing fails or times out, stop and report the error. Never retry
+  without signing or change `commit.gpgsign` or `gpg.program`.
+
 ## 9 Developers projects
 
 These rules apply to repositories whose `origin` is on the 9 Developers
