@@ -1,0 +1,4 @@
+#!/bin/sh
+# FreeBSD Podman is rootful; exposing its socket to an MCP server grants root.
+echo "Docker MCP is not supported on FreeBSD" >&2
+exit 1

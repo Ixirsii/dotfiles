@@ -1,0 +1,4 @@
+#!/bin/sh
+# Firefox DevTools MCP server for OpenCode.
+exec npx -y @mozilla/firefox-devtools-mcp@latest --headless \
+    --firefox-path "/usr/local/bin/firefox" "$@"

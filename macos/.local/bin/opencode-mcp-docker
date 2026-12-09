@@ -1,0 +1,4 @@
+#!/bin/sh
+# Docker MCP server for OpenCode, using the OrbStack Docker socket.
+export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
+exec /opt/homebrew/bin/uvx --python 3.14 docker-mcp-server "$@"
