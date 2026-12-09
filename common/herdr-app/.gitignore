@@ -1,0 +1,10 @@
+# Herdr rewrites most of this folder on every start. Track only personal config.
+/*
+!/.gitignore
+!/settings.json
+!/keys.json
+!/programs.json
+!/AGENTS.local.md
+!/themes/
+/themes/*
+!/themes/catppuccin-*.json
