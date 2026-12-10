@@ -365,6 +365,7 @@ language servers are:
 
 ```text
 bash-language-server
+clangd
 docker-language-server
 gopls
 hyprls

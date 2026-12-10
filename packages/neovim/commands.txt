@@ -1,5 +1,6 @@
 # Executables expected by the Neovim configuration.
 bash-language-server
+clangd
 docker-language-server
 dotnet
 gofmt

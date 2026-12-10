@@ -1,5 +1,6 @@
 local servers = {
     "bashls",
+    "clangd",
     "cssls",
     "docker_language_server",
     "eslint",
