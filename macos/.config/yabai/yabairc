@@ -36,7 +36,7 @@ yabai -m rule --add label=browser-space app='^(Firefox|Google Chrome|Safari|Safa
 yabai -m rule --add label=development-space app='^(IntelliJ IDEA|Sublime Text)$' space=3
 yabai -m rule --add label=development-tool-space app='^(Linear|OrbStack|Postman)$' space=4
 yabai -m rule --add label=virtual-machine-space app='^(UTM)$' space=5
-yabai -m rule --add label=creative-space app='^(ChatGPT|Claude|GIMP|Inkscape|Obsidian|SvgConverter)$' space=6
+yabai -m rule --add label=creative-space app='^(ChatGPT|Claude|Claude Duet|GIMP|Inkscape|Obsidian|SvgConverter)$' space=6
 yabai -m rule --add label=media-space app='^(NetNewsWire|Plex|Spotify)$' space=7
 yabai -m rule --add label=communication-space app='^(Signal|Legcord|Discord|zoom\.us)$' space=8
 yabai -m rule --add label=email-space app='^Fastmail$' space=9
