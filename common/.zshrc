@@ -9,10 +9,11 @@ export EDITOR="nvim"
 export PATH="$HOME/.local/bin:$PATH"
 export TERMINAL="ghostty"
 
-CARGO_HOME="$HOME/.cargo/bin"
+export CARGO_HOME="$HOME/.cargo"
+export PNPM_HOME="$HOME/.local/share/pnpm"
+
 DOTNET_HOME="$HOME/.dotnet/tools"
 FNM_HOME="$HOME/.local/share/fnm"
-PNPM_HOME="$HOME/.local/share/pnpm"
 
 # ############################################################################ #
 #                                 Zsh options                                  #
@@ -87,16 +88,16 @@ if [ -s "$HOME/.atuin/bin/env" ]; then
 fi
 
 # Cargo
-[ -d "$CARGO_HOME" ] && export PATH="$PATH:$CARGO_HOME"
+[ -d "$CARGO_HOME/bin" ] && export PATH="$PATH:$CARGO_HOME/bin"
 
 # Dotnet
 [ -d "$DOTNET_HOME" ] && export PATH="$PATH:$DOTNET_HOME"
 
 # Fast Node Manager
-if [ -d "$FNM_HOME" ]; then
-  export PATH="$PATH:$FNM_HOME"
+[ -d "$FNM_HOME" ] && export PATH="$PATH:$FNM_HOME"
 
-  eval "$(fnm env --shell zsh)"
+if (($+commands[fnm])); then
+  eval "$(fnm env --use-on-cd --shell zsh)"
 fi
 
 # Go-installed commands
