@@ -12,13 +12,13 @@ format = """
 [](bg:peach fg:red)\
 [ $directory ](bg:peach fg:crust)\
 [](bg:yellow fg:peach)\
-[ $git_branch ($git_status )](bg:yellow fg:crust)\
+[ ($git_branch )($git_status )](bg:yellow fg:crust)\
 [](bg:green fg:yellow)\
-[ $git_commit ($git_state )](bg:green fg:crust)\
+[ ($git_commit )($git_state )](bg:green fg:crust)\
 [](bg:sky fg:green)\
-[ $bun$cmake$dotnet$gradle$maven$nodejs ](bg:sky fg:crust)\
+[ ($bun )($cmake )($dotnet )($gradle )($maven )($nodejs )](bg:sky fg:crust)\
 [](bg:sapphire fg:sky)\
-[ $c$cpp$golang$java$kotlin$odin$python$rust$zig ](bg:sapphire fg:crust)\
+[ ($c )($cpp )($golang )($java )($kotlin )($odin )($python )($rust )($zig )](bg:sapphire fg:crust)\
 [](bg:mauve fg:sapphire)\
 [ $time ](bg:mauve fg:crust)\
 [ ](fg:mauve)\
@@ -147,27 +147,27 @@ utc_time_offset = "local"
 # ############################################################################ #
 
 [bun]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [cmake]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [dotnet]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [gradle]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [maven]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [nodejs]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = "󰎙"
 
 # ############################################################################ #
@@ -175,41 +175,41 @@ symbol = "󰎙"
 # ############################################################################ #
 
 [c]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [cpp]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [golang]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [java]
-format = "$symbol ($version)"
-symbol = " "
+format = "$symbol( $version)"
+symbol = ""
 
 [kotlin]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [odin]
 detect_extensions = ["odin"]
 detect_files = ["odinfmt.json", "ols.json"]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = "Ø"
 
 [python]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [rust]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 [zig]
-format = "$symbol ($version)"
+format = "$symbol( $version)"
 symbol = ""
 
 # ############################################################################ #
