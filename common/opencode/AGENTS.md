@@ -69,6 +69,10 @@ A repository's own AGENTS.md overrides these defaults.
 - Push branches to `origin` on Forgejo, then open the pull request on the
   GitHub mirror. GitHub pull requests run CodeRabbit review and Socket
   dependency scanning. Do not open pull requests on Forgejo.
+- Fill the pull request body from the repository's own template. If it has
+  none, use the org default at `pull_request_template.md` in the
+  `9-Developers/.github` repository. Org defaults never appear in a
+  project's tree or clone, so a local search alone will miss it.
 - Push branches, open pull requests, or merge only with the user's
   permission.
 - Address review feedback with new commits on the branch, pushed to
