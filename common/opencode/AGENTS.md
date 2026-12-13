@@ -22,6 +22,12 @@
   of the README. Document those in the project's contributor docs or
   AGENTS.md instead.
 
+## UI copy
+
+- Use sentence case for headings, buttons, labels, and other UI text. This
+  overrides the Title Case rule in the `web-design-guidelines` skill; do not
+  report sentence case as a finding.
+
 ## Commit signing
 
 - Commits are signed with a GPG key on a YubiKey, which needs a PIN or touch
