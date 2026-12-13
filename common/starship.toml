@@ -39,16 +39,17 @@ truncate_to_repo = true
 truncation_length = 3
 truncation_symbol = "…/"
 use_os_path_sep = true
-
-[directory.substitutions]
-"Documents" = "󰈙"
-"dotfiles" = "󰒓"
-"Downloads" = "󰇚"
-"git" = "󰊢"
-"Music" = "󰝚"
-"Pictures" = "󰋩"
-"ryan" = "󰋜"
-"Videos" = "󰕧"
+# Match whole path segments only, so "git" does not match ".github".
+substitutions = [
+  { from = "(^|/)Documents(/|$)", to = "${1}󰈙${2}", regex = true },
+  { from = "(^|/)dotfiles(/|$)", to = "${1}󰒓${2}", regex = true },
+  { from = "(^|/)Downloads(/|$)", to = "${1}󰇚${2}", regex = true },
+  { from = "(^|/)git(/|$)", to = "${1}󰊢${2}", regex = true },
+  { from = "(^|/)Music(/|$)", to = "${1}󰝚${2}", regex = true },
+  { from = "(^|/)Pictures(/|$)", to = "${1}󰋩${2}", regex = true },
+  { from = "(^|/)ryan(/|$)", to = "${1}󰋜${2}", regex = true },
+  { from = "(^|/)Videos(/|$)", to = "${1}󰕧${2}", regex = true },
+]
 
 [git_branch]
 format = "$symbol $branch"
