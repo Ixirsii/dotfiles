@@ -80,15 +80,15 @@ alias vimdiff="nvim -d"
 # OS-specific setup
 [ -s "$HOME/.config/zsh/os.zsh" ] && . "$HOME/.config/zsh/os.zsh"
 
-# Atuin
-if [ -s "$HOME/.atuin/bin/env" ]; then
-  . "$HOME/.atuin/bin/env"
-
-  eval "$(atuin init zsh)"
-fi
-
 # Cargo
 [ -d "$CARGO_HOME/bin" ] && export PATH="$PATH:$CARGO_HOME/bin"
+
+# Atuin
+[ -s "$HOME/.atuin/bin/env" ] && . "$HOME/.atuin/bin/env"
+
+if (($+commands[atuin])); then
+  eval "$(atuin init zsh)"
+fi
 
 # Dotnet
 [ -d "$DOTNET_HOME" ] && export PATH="$PATH:$DOTNET_HOME"

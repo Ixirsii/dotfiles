@@ -29,14 +29,14 @@ hl.window_rule({
 })
 
 local workspace_rules = {
+    { name = "1Password", class = "^(1Password|1password)$", workspace = 1 },
     { name = "Ghostty", class = "com.mitchellh.ghostty", workspace = 1 },
+    { name = "Nautilus", class = "org.gnome.Nautilus", workspace = 1 },
     { name = "Firefox", class = "firefox", workspace = 2 },
     { name = "Zen", class = "zen", workspace = 2 },
-    { name = "Nautilus", class = "org.gnome.Nautilus", workspace = 3 },
     { name = "Lollypop", class = "org.gnome.Lollypop", workspace = 6 },
     { name = "Plexamp", class = "Plexamp", workspace = 6 },
     { name = "Legcord", class = "legcord", workspace = 7 },
-    { name = "1Password", class = "^(1Password|1password)$", workspace = 9 },
 }
 
 for _, rule in ipairs(workspace_rules) do
