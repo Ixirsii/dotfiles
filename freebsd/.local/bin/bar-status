@@ -1,0 +1,153 @@
+#!/bin/sh
+#
+# Print CPU, temperature, network, and UPS status for the Quickshell bar as
+# one JSON object per line, every BAR_STATUS_INTERVAL seconds.
+
+UPS_NAME="${UPS_NAME:-ups@localhost}"
+INTERVAL="${BAR_STATUS_INTERVAL:-5}"
+
+cpu_sample() {
+    # kern.cp_time: user nice sys intr idle
+    sysctl -n kern.cp_time | awk '{ print $1 + $2 + $3 + $4 + $5, $5 }'
+}
+
+net_sample() {
+    netstat --libxo json -I "$1" -b -n 2>/dev/null |
+        jq -r '.statistics.interface[0] | "\(.["received-bytes"] // 0) \(.["sent-bytes"] // 0)"'
+}
+
+default_iface() {
+    route -n get default 2>/dev/null | awk '/interface:/ { print $2 }'
+}
+
+# Bytes per second, as an integer.
+rate() {
+    awk -v bytes="$1" -v secs="$2" 'BEGIN {
+        printf "%d", (secs > 0 && bytes > 0) ? bytes / secs : 0
+    }'
+}
+
+read -r prev_total prev_idle <<EOF
+$(cpu_sample)
+EOF
+prev_iface=$(default_iface)
+prev_rx=0
+prev_tx=0
+if [ -n "$prev_iface" ]; then
+    read -r prev_rx prev_tx <<EOF
+$(net_sample "$prev_iface")
+EOF
+    prev_rx=${prev_rx:-0}
+    prev_tx=${prev_tx:-0}
+fi
+elapsed=1
+sleep 1
+
+while :; do
+    # CPU usage since the previous sample.
+    read -r total idle <<EOF
+$(cpu_sample)
+EOF
+    dt=$((total - prev_total))
+    di=$((idle - prev_idle))
+    cpu=0
+    if [ "$dt" -gt 0 ]; then
+        cpu=$(((100 * (dt - di) + dt / 2) / dt))
+    fi
+    prev_total=$total
+    prev_idle=$idle
+
+    # CPU temperature, rounded to whole degrees.
+    temp=$(sysctl -n dev.cpu.0.temperature 2>/dev/null |
+        awk '{ sub(/C$/, ""); printf "%.0f", $1 }')
+    [ -n "$temp" ] || temp=null
+
+    # Network: the interface that carries the default route.
+    iface=$(default_iface)
+    net_type=disconnected
+    ssid=""
+    address=""
+    down=null
+    up=null
+    if [ -n "$iface" ]; then
+        info=$(ifconfig "$iface" 2>/dev/null)
+        address=$(printf '%s\n' "$info" | awk '/inet / { print $2; exit }')
+        case "$info" in
+            *"media: IEEE 802.11"*)
+                net_type=wifi
+                ssid=$(printf '%s\n' "$info" |
+                    sed -n 's/^[[:space:]]*ssid \(.*\) channel .*/\1/p')
+                ;;
+            *) net_type=ethernet ;;
+        esac
+
+        read -r rx tx <<EOF
+$(net_sample "$iface")
+EOF
+        rx=${rx:-0}
+        tx=${tx:-0}
+        if [ "$iface" = "$prev_iface" ]; then
+            down=$(rate $((rx - prev_rx)) "$elapsed")
+            up=$(rate $((tx - prev_tx)) "$elapsed")
+        fi
+        prev_rx=$rx
+        prev_tx=$tx
+    fi
+    prev_iface=$iface
+
+    # UPS through NUT.
+    charge=$(upsc "$UPS_NAME" battery.charge 2>/dev/null)
+    ups_status=$(upsc "$UPS_NAME" ups.status 2>/dev/null)
+    runtime=$(upsc "$UPS_NAME" battery.runtime 2>/dev/null)
+    ups_state=unknown
+    runtime_text=unknown
+    if [ -n "$charge" ] && [ -n "$ups_status" ]; then
+        ups_state=online
+        case " $ups_status " in
+            *" LB "*) ups_state=low ;;
+            *" OB "*) ups_state=battery ;;
+        esac
+        if [ "$charge" -le 20 ] 2>/dev/null; then
+            ups_state=low
+        fi
+        case "$runtime" in
+            "" | *[!0-9]*) ;;
+            *) runtime_text="$((runtime / 60))m" ;;
+        esac
+    fi
+
+    jq -nc \
+        --argjson cpu "$cpu" \
+        --argjson temperature "$temp" \
+        --arg netType "$net_type" \
+        --arg iface "$iface" \
+        --arg ssid "$ssid" \
+        --arg address "$address" \
+        --argjson down "$down" \
+        --argjson up "$up" \
+        --arg upsState "$ups_state" \
+        --arg upsCharge "$charge" \
+        --arg upsStatus "$ups_status" \
+        --arg upsRuntime "$runtime_text" \
+        '{
+            cpu: $cpu,
+            temperature: $temperature,
+            network: {
+                type: $netType,
+                interface: $iface,
+                ssid: $ssid,
+                address: $address,
+                down: $down,
+                up: $up
+            },
+            ups: {
+                state: $upsState,
+                charge: ($upsCharge | tonumber? // null),
+                status: $upsStatus,
+                runtime: $upsRuntime
+            }
+        }' || exit 1
+
+    sleep "$INTERVAL"
+    elapsed=$INTERVAL
+done

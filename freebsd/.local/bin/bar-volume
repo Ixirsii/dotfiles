@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+# Print the default PulseAudio sink volume for the Quickshell bar as one JSON
+# object per line, then again whenever the sink or server changes.
+
+last=""
+
+emit() {
+    volume=$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null |
+        awk -F / 'NR == 1 { gsub(/[ %]/, "", $2); print $2 }')
+    mute=$(pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | awk '{ print $2 }')
+
+    case "$volume" in
+        "" | *[!0-9]*) line='{"available":false,"volume":0,"muted":false}' ;;
+        *)
+            muted=false
+            [ "$mute" = yes ] && muted=true
+            line=$(printf '{"available":true,"volume":%d,"muted":%s}' \
+                "$volume" "$muted")
+            ;;
+    esac
+
+    if [ "$line" != "$last" ]; then
+        printf '%s\n' "$line"
+        last=$line
+    fi
+}
+
+emit
+pactl subscribe 2>/dev/null | while IFS= read -r event; do
+    case "$event" in
+        *" on sink "* | *" on server "*) emit ;;
+    esac
+done

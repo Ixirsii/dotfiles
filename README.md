@@ -90,25 +90,31 @@ stow --verbose --restow --target="$HOME" freebsd
 <details>
 <summary>Screenshots</summary>
 
-Screenshots will be added under `screenshots/freebsd/`.
+![Quickshell status bar preview](screenshots/freebsd/quickshell.png)
+
 ![FreeBSD desktop preview](screenshots/freebsd/desktop.png)
-![Waybar preview](screenshots/freebsd/waybar.png)
 
 </details>
 
 <details>
-<summary>Dependencies (2 required, 3 optional)</summary>
+<summary>Dependencies (4 required, 6 optional)</summary>
 
 ### Required
 
 - [Hyprland][hyprland]
-- [waybar][waybar]
+- [Quickshell][quickshell]
+- [jq][jq]
+- [PulseAudio][pulseaudio] (`pactl`, for the volume pill)
 
 ### Optional
 
 - [Google Fonts][google-fonts]
 - [mako][mako]
+- [Network UPS Tools][nut] (`upsc`, for the UPS pill)
 - [nwg-bar][nwg-bar]
+- [pavucontrol][pavucontrol]
+- [smartmontools][smartmontools] (`smartctl`, for the drive health pill;
+  needs passwordless `doas` for `smartctl`)
 
 </details>
 
@@ -126,27 +132,8 @@ Apply the configuration:
 stow --verbose --restow --target="$HOME" linux
 ```
 
-<details>
-<summary>Screenshots</summary>
-
-Screenshots will be added under `screenshots/linux/`.
-
-</details>
-
-<details>
-<summary>Dependencies (2 required, 2 optional)</summary>
-
-### Required
-
-- [Hyprland][hyprland]
-- [waybar][waybar]
-
-### Optional
-
-- [mako][mako]
-- [nwg-bar][nwg-bar]
-
-</details>
+The Linux package configures the shell and terminal tools only. It has no
+desktop configuration and needs only the common dependencies.
 
 ## macOS
 
@@ -433,7 +420,12 @@ defined outside this repository in `$XDG_CONFIG_HOME/sqls/config.yml`; see the
 [yazi]: https://yazi-rs.github.io
 [zen-browser]: https://zen-browser.app
 [hyprland]: https://hypr.land
-[waybar]: https://github.com/alexays/waybar
+[quickshell]: https://quickshell.org
+[jq]: https://jqlang.org
+[pulseaudio]: https://www.freedesktop.org/wiki/Software/PulseAudio/
+[nut]: https://networkupstools.org
+[pavucontrol]: https://freedesktop.org/software/pulseaudio/pavucontrol/
+[smartmontools]: https://www.smartmontools.org
 [google-fonts]: https://cgit.freebsd.org/ports/tree/x11-fonts/google-fonts
 [mako]: https://github.com/emersion/mako
 [nwg-bar]: https://github.com/nwg-piotr/nwg-bar

@@ -2,7 +2,8 @@
 --                                   Theme                                    --
 -- -------------------------------------------------------------------------- --
 
-local sky = "rgb(89dceb)"
+-- Shared accent with the Quickshell and Sketchybar bars.
+local accent = "rgb(ff7099)"
 local overlay0 = "rgb(6c7086)"
 local crust_alpha = "rgba(11111bee)"
 
@@ -16,7 +17,7 @@ hl.config({
         resize_on_border = false,
 
         col = {
-            active_border = sky,
+            active_border = accent,
             inactive_border = overlay0,
         },
     },

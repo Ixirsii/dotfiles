@@ -10,13 +10,17 @@
 
 ## Platform conventions
 
-- Shared Hyprland configuration lives in `common/hypr/` and uses Lua.
-- Treat FreeBSD as authoritative when shared FreeBSD and Linux Hyprland behavior
-  differs. Keep platform-specific commands, paths, and integrations isolated in
-  their platform packages.
-- FreeBSD Hyprland behavior has been runtime-tested. Do not describe the Linux
-  desktop configuration as runtime-verified until it has been tested in a
-  Hyprland environment.
+- The desktop is FreeBSD only. Hyprland configuration lives in
+  `freebsd/.config/hypr/` and uses Lua. The Linux package has no desktop
+  configuration.
+- Keep platform-specific commands, paths, and integrations isolated in their
+  platform packages.
+- Hyprland starts the Quickshell bar (`qs`) from `freebsd/.config/quickshell/`.
+  `Status.qml` runs the `freebsd/.local/bin/bar-*` helper scripts, which print
+  one JSON object per line. Call them by absolute path: Hyprland's `PATH` does
+  not include `~/.local/bin`.
+- `bar-smart` runs `smartctl` through `doas -n`, so it depends on passwordless
+  `doas` for `smartctl`.
 - Neovim configuration is shared. Prefer one shared Neovim screenshot instead
   of duplicating the same workflow in every platform gallery.
 
@@ -35,15 +39,23 @@
 - Use `macOS` consistently.
 - Keep platform screenshot galleries collapsed by default.
 - Before publishing screenshots, inspect visible content and metadata for
-  hostnames, IP addresses, usernames, private paths, notifications, credentials,
-  and sensitive process details.
+  public IP addresses, credentials or tokens, notifications, email addresses,
+  browser tabs, shell history, and sensitive process details.
+- The username, desktop hostname, and private LAN addresses (RFC 1918) may
+  appear in screenshots. Do not flag them unless a hostname resolves in public
+  DNS or names an internet-facing service.
 
 ## Validation
 
 - Run `git diff --check` after edits.
 - Use the README's simulated Stow command for each affected platform package
   before applying it.
-- Format shared Hyprland Lua with StyLua and verify it parses before handing off
+- Format Hyprland Lua with StyLua and verify it parses before handing off
   changes.
+- Lint Quickshell QML with `/usr/local/lib/qt6/bin/qmllint`. Warnings about
+  the `Theme` and `Status` singletons and `PopupAnchor` properties are false
+  positives; confirm behavior by running `qs -p freebsd/.config/quickshell`.
+- New helper scripts in `freebsd/.local/bin/` belong in the `sh -n` and
+  ShellCheck lists in `.forgejo/workflows/checks.yml`.
 - Distinguish structural or syntax validation from runtime validation in the
   handoff summary.

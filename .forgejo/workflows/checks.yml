@@ -53,7 +53,9 @@ jobs:
           done
 
           for file in \
-            freebsd/.local/bin/waybar-ups \
+            freebsd/.local/bin/bar-smart \
+            freebsd/.local/bin/bar-status \
+            freebsd/.local/bin/bar-volume \
             macos/.config/sketchybar/sketchybarrc \
             macos/.config/sketchybar/colors.sh \
             macos/.config/sketchybar/plugins/space.sh \
@@ -65,7 +67,9 @@ jobs:
           done
 
           shellcheck --exclude=SC1091 \
-            freebsd/.local/bin/waybar-ups \
+            freebsd/.local/bin/bar-smart \
+            freebsd/.local/bin/bar-status \
+            freebsd/.local/bin/bar-volume \
             macos/.config/sketchybar/sketchybarrc \
             macos/.config/sketchybar/colors.sh \
             macos/.config/sketchybar/plugins/space.sh \

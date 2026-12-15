@@ -1,0 +1,94 @@
+#!/bin/sh
+#
+# Print SMART health for every ATA and NVMe drive for the Quickshell bar as
+# one JSON object per line, every BAR_SMART_INTERVAL seconds.
+#
+# Needs passwordless doas for smartctl. Drives in standby are not woken; they
+# keep their previous result.
+
+INTERVAL="${BAR_SMART_INTERVAL:-600}"
+SMARTCTL=/usr/local/sbin/smartctl
+
+cache=$(mktemp -d -t bar-smart) || exit 1
+trap 'rm -rf "$cache"' EXIT
+trap 'exit 0' INT TERM HUP
+
+# NVMe drives first, then ATA drives, each sorted by name.
+scan() {
+    doas -n "$SMARTCTL" --scan -j 2>/dev/null | jq -r '
+        [.devices[]? | select(.protocol == "NVMe" or .protocol == "ATA")]
+        | sort_by(.protocol != "NVMe", .name)
+        | .[].name'
+}
+
+summarize() {
+    jq -c --arg name "$1" '
+        def ata_raw($id):
+            ([.ata_smart_attributes.table[]? | select(.id == $id) | .raw.value]
+                | first) // 0;
+        (.nvme_smart_health_information_log // {}) as $nvme
+        | [
+            (ata_raw(5) | select(. > 0) | "\(.) reallocated"),
+            (ata_raw(197) | select(. > 0) | "\(.) pending"),
+            (ata_raw(198) | select(. > 0) | "\(.) uncorrectable"),
+            ($nvme.critical_warning // 0 | select(. != 0) | "critical warning \(.)"),
+            ($nvme.media_errors // 0 | select(. > 0) | "\(.) media errors"),
+            ($nvme.percentage_used // 0 | select(. >= 90) | "\(.)% worn")
+        ] as $warnings
+        | .smart_status.passed as $passed
+        | {
+            name: $name,
+            model: (.model_name // ""),
+            temperature: (.temperature.current // null),
+            status: (
+                if $passed == false then "failed"
+                elif $passed == null then "unknown"
+                elif ($warnings | length) > 0 then "warning"
+                else "ok" end
+            ),
+            reasons: (
+                if $passed == false then ["SMART check failed"] + $warnings
+                elif $passed == null then
+                    [((.smartctl.messages // []) | map(.string) | first) // "No SMART data"]
+                else $warnings end
+            )
+        }'
+}
+
+unknown() {
+    jq -nc --arg name "$1" --arg reason "$2" \
+        '{name: $name, model: "", temperature: null, status: "unknown", reasons: [$reason]}'
+}
+
+while :; do
+    order=""
+    for device in $(scan); do
+        name=${device#/dev/}
+        order="$order $name"
+
+        output=$(doas -n "$SMARTCTL" -n standby -H -A -i -j "$device" 2>/dev/null)
+        case "$output" in
+            *STANDBY* | *SLEEP*)
+                [ -f "$cache/$name" ] ||
+                    unknown "$name" "In standby" >"$cache/$name"
+                continue
+                ;;
+        esac
+
+        printf '%s\n' "$output" | summarize "$name" >"$cache/$name.new" 2>/dev/null &&
+            [ -s "$cache/$name.new" ] ||
+            unknown "$name" "smartctl failed" >"$cache/$name.new"
+        mv "$cache/$name.new" "$cache/$name"
+    done
+
+    if [ -z "$order" ]; then
+        printf '{"drives":[]}\n'
+    else
+        # $order is a space-separated list of drive names.
+        # shellcheck disable=SC2086
+        (cd "$cache" && cat $order) | jq -sc '{drives: .}' || exit 1
+    fi
+
+    sleep "$INTERVAL" &
+    wait $!
+done

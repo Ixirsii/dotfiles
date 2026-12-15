@@ -1,3 +1,0 @@
-#!/bin/sh
-# Docker MCP server for OpenCode, using the default Docker socket.
-exec uvx --python 3.14 docker-mcp-server "$@"
