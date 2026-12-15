@@ -28,11 +28,14 @@ hl.monitor({
 -- -------------------------------------------------------------------------- --
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd(
+        "dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE"
+    )
+
     hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("qs")
 
     hl.exec_cmd(programs.terminal)
-    hl.exec_cmd(programs.browser)
 end)
