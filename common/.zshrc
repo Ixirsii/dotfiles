@@ -12,6 +12,16 @@ export TERMINAL="ghostty"
 export CARGO_HOME="$HOME/.cargo"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 
+if (($+commands[ov])); then
+  export PAGER="ov -F"
+  export MANPAGER="ov -F"
+  # Pin bat's three-line file header.
+  export BAT_PAGER="ov -F -H3"
+  # delta marks files with Δ and hunks with • when navigate is on. Treat
+  # files and commits as ov sections; n/N jumps between hunks.
+  export DELTA_PAGER="ov -F --section-delimiter '^(commit|added:|removed:|renamed:|Δ)' --section-header --pattern '•'"
+fi
+
 DOTNET_HOME="$HOME/.dotnet/tools"
 FNM_HOME="$HOME/.local/share/fnm"
 

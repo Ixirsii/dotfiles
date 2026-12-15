@@ -1,0 +1,2 @@
+# Let the pager wrap lines; ov cannot unwrap lines bat has already wrapped.
+--wrap=never
