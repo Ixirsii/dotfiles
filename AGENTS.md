@@ -17,8 +17,9 @@
   platform packages.
 - Hyprland starts the Quickshell bar (`qs`) from `freebsd/.config/quickshell/`.
   `Status.qml` runs the `freebsd/.local/bin/bar-*` helper scripts, which print
-  one JSON object per line. Call them by absolute path: Hyprland's `PATH` does
-  not include `~/.local/bin`.
+  one JSON object per line. Call them by absolute path. `hyprland.lua`
+  prepends `~/.local/bin` to `PATH`, but Quickshell may outlive a stale
+  environment, and absolute paths keep the bar independent of that.
 - `bar-smart` runs `smartctl` through `doas -n`, so it depends on passwordless
   `doas` for `smartctl`.
 - Neovim configuration is shared. Prefer one shared Neovim screenshot instead

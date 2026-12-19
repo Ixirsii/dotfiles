@@ -17,6 +17,14 @@ hl.env(
     true
 )
 
+-- Hyprland does not read the login shell profile, so add ~/.local/bin here for
+-- helpers such as session-power. Guard against repeated prepends on reload.
+local local_bin = os.getenv("HOME") .. "/.local/bin"
+local path = os.getenv("PATH") or "/usr/bin:/bin"
+if not (":" .. path .. ":"):find(":" .. local_bin .. ":", 1, true) then
+    hl.env("PATH", local_bin .. ":" .. path)
+end
+
 -- -------------------------------------------------------------------------- --
 --                                  Monitors                                  --
 -- -------------------------------------------------------------------------- --
