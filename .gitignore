@@ -55,4 +55,6 @@ vivaldi
 # Guard against Claude Code writing into a package if Stow folds ~/.claude
 */.claude/*
 !*/.claude/CLAUDE.md
+!*/.claude/keybindings.json
+!*/.claude/settings.json
 !*/.claude/skills

@@ -74,28 +74,22 @@ when those tools are used.
 
 </details>
 
-### Claude Code status line
+### Claude Code
 
-Claude Code's settings file is not managed by Stow. After applying a FreeBSD,
-Linux, or macOS package, add this to `~/.claude/settings.json`:
+The FreeBSD, Linux, and macOS packages include Claude Code settings and the
+status line. The FreeBSD, macOS, and Windows packages also share the OpenCode
+instructions and skills with Claude Code. The macOS package binds Enter to
+insert a newline and Cmd+Enter to send.
 
-```json
-"statusLine": {
-  "type": "command",
-  "command": "bash ~/.config/claude/statusline.sh"
-}
-```
-
-### Claude Code instructions and skills
-
-The FreeBSD, macOS, and Windows packages share the OpenCode instructions and
-skills with Claude Code. Before applying a package, create the directory so that
-Stow links individual files and Claude Code's own data stays out of this
-repository:
+Before applying a package, create the directory so that Stow links individual
+files and Claude Code's own data stays out of this repository:
 
 ```sh
 mkdir -p ~/.claude/skills
 ```
+
+Stow does not overwrite existing files, so move any existing
+`~/.claude/settings.json` or `~/.claude/keybindings.json` out of the way first.
 
 ## FreeBSD
 
