@@ -35,7 +35,7 @@
 - Immediately before every git command that creates a signature (`commit`,
   a `merge` that creates a commit, `rebase`, `cherry-pick`, `revert`,
   `tag -s`), send a macOS notification so the user sees the prompt:
-  `osascript -e 'display notification "Touch your YubiKey to sign" with title "OpenCode" sound name "Glass"'`
+  `osascript -e 'display notification "Touch your YubiKey to sign" with title "Coding agent" sound name "Glass"'`
 - In the same turn, tell the user in chat that a signature is pending.
 - Run the signing command in the foreground with a timeout of at least
   120000 ms and wait for it. Do not background it or retry while it is

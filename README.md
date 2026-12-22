@@ -45,6 +45,7 @@ when those tools are used.
 
 - [bat][bat]
 - [btop++][btop]
+- [Claude Code][claude-code] (the status line also needs Bash, [jq][jq], a Nerd font, and a truecolor terminal)
 - [bun (deprecated)][bun]
 - [delta][delta]
 - [eza][eza]
@@ -72,6 +73,29 @@ when those tools are used.
 - [Zen browser][zen-browser]
 
 </details>
+
+### Claude Code status line
+
+Claude Code's settings file is not managed by Stow. After applying a FreeBSD,
+Linux, or macOS package, add this to `~/.claude/settings.json`:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "bash ~/.config/claude/statusline.sh"
+}
+```
+
+### Claude Code instructions and skills
+
+The FreeBSD, macOS, and Windows packages share the OpenCode instructions and
+skills with Claude Code. Before applying a package, create the directory so that
+Stow links individual files and Claude Code's own data stays out of this
+repository:
+
+```sh
+mkdir -p ~/.claude/skills
+```
 
 ## FreeBSD
 
@@ -401,6 +425,7 @@ defined outside this repository in `$XDG_CONFIG_HOME/sqls/config.yml`; see the
 [bat]: https://github.com/sharkdp/bat
 [btop]: https://github.com/aristocratos/btop
 [bun]: https://bun.com
+[claude-code]: https://code.claude.com/docs
 [delta]: https://github.com/dandavison/delta
 [eza]: https://github.com/eza-community/eza
 [fastfetch]: https://github.com/fastfetch-cli/fastfetch

@@ -60,3 +60,8 @@
   ShellCheck lists in `.forgejo/workflows/checks.yml`.
 - Distinguish structural or syntax validation from runtime validation in the
   handoff summary.
+
+## Git workflow
+
+- Do not open pull requests for this repository, on GitHub or Forgejo.
+- Commit directly to `main`. Push to `origin` only when asked.
