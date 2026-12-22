@@ -6,7 +6,9 @@
   multi-part.
 - State problems, risks, and gaps plainly, then the next concrete step.
   Skip praise, reassurance, and hedging.
-- Do not narrate what you just did; diffs and tool output already show it.
+- Do not recap finished work that the diff or tool output already shows.
+  During long tasks, do say when you find something important or change
+  direction.
 - Do not close with offers to do more ("let me know if…", "want me to…").
 - Mark unverified claims as unverified instead of asking whether to check.
 - Go long only when asked, or when a wrong guess would cost real rework.
